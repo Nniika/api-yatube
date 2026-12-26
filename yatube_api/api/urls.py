@@ -20,12 +20,16 @@ comment_detail = CommentViewSet.as_view({
 })
 
 urlpatterns = [
-    path('api-token-auth/', obtain_auth_token),
-    path('posts/<int:post_id>/comments/', comment_list, name='comment-list'),
+    path('v1/api-token-auth/', obtain_auth_token),
     path(
-        'posts/<int:post_id>/comments/<int:pk>/',
+        'v1/posts/<int:post_id>/comments/',
+        comment_list,
+        name='comment-list',
+    ),
+    path(
+        'v1/posts/<int:post_id>/comments/<int:pk>/',
         comment_detail,
         name='comment-detail',
     ),
-    path('', include(router.urls)),
+    path('v1/', include(router.urls)),
 ]
